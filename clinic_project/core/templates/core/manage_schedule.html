@@ -1,0 +1,39 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h2>Manage Schedule</h2>
+
+{% if messages %}
+  {% for message in messages %}
+    <p style="color: green;">{{ message }}</p>
+  {% endfor %}
+{% endif %}
+
+<form method="post">
+  {% csrf_token %}
+  <label>Date:</label>
+  <input type="date" name="date" required>
+  <label>Time:</label>
+  <input type="time" name="time" required>
+  <button type="submit" name="add_slot">Add Slot</button>
+</form>
+
+<hr>
+<h3>Available Slots</h3>
+{% if slots %}
+    <ul>
+    {% for slot in slots %}
+        <li>
+            {{ slot.date }} at {{ slot.time }}
+            <form method="post" style="display:inline">
+                {% csrf_token %}
+                <input type="hidden" name="slot_id" value="{{ slot.id }}">
+                <button type="submit" name="delete_slot" onclick="return confirm('Delete this slot?')">Delete</button>
+                
+            </form>
+        </li>
+    {% endfor %}
+    </ul>
+{% else %}
+    <p>No available slots yet.</p>
+{% endif %}
+{% endblock %}

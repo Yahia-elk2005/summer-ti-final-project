@@ -1,0 +1,48 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h2>Book Appointment</h2>
+
+<form method="get">
+    <label>Select Doctor:</label>
+    <select name="doctor_id" onchange="this.form.submit()">
+        <option value="">-- Choose Doctor --</option>
+        {% for doctor in doctors %}
+            <option value="{{ doctor.id }}" {% if selected_doctor and selected_doctor.id == doctor.id %}selected{% endif %}>
+                Dr. {{ doctor.user.username }} ({{ doctor.specialization }})
+            </option>
+        {% endfor %}
+    </select>
+</form>
+
+{% if selected_doctor %}
+    <h3>Available Slots for Dr. {{ selected_doctor.user.username }}</h3>
+
+    {% if available_slots %}
+        <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="doctor_id" value="{{ selected_doctor.id }}">
+            <label>Choose a Time Slot:</label><br>
+            <select name="slot_id" required>
+                {% for slot in available_slots %}
+                    <option value="{{ slot.id }}">{{ slot.date }} at {{ slot.time }}</option>
+                {% endfor %}
+            </select><br><br>
+
+            <label>Reason for Visit:</label><br>
+            <textarea name="reason" required></textarea><br><br>
+
+            <button type="submit">Book Appointment</button>
+        
+        </form>
+    {% else %}
+        <p>No available slots for this doctor.</p>
+    {% endif %}
+{% endif %}
+
+{% if messages %}
+  {% for message in messages %}
+    <p style="color: green;">{{ message }}</p>
+  {% endfor %}
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,175 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f7f7ff; 
+    color: #00001c; 
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; 
+}
+
+
+nav {
+
+    background-color: #00001c; 
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: center; 
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    border-radius: 0 0 10px 10px; 
+}
+
+
+a {
+    color: #00ff8b; 
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    margin-right: 1rem;
+    font-weight: bold;
+    background-color: #00001c; 
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+    border-radius: 5px;
+} 
+
+a:hover {
+    background-color: #6765ec; 
+    color: #f7f7ff; 
+    transform: translateY(-2px);
+}
+
+
+.content-wrapper {
+    flex: 1; 
+    padding: 2rem;
+    max-width: 960px;
+    margin: 2rem auto;
+    background-color: #ffffff; 
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+h1, h2, h3 {
+    color: #00001c; 
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+
+form {
+    background-color: #00001c;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    margin: 1.5rem;
+}
+
+form label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+    color: #6765ec;
+}
+
+form input[type="text"],
+form input[type="password"],
+form input[type="number"],
+form input[type="date"],
+form input[type="time"],
+form textarea,
+form select {
+    width: calc(100% - 20px); 
+    padding: 10px;
+    margin-bottom: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box; 
+    font-size: 1rem;
+}
+
+form textarea {
+    resize: vertical; 
+    min-height: 80px;
+}
+
+form button[type="submit"] {
+    background-color: #6765ec; 
+    color: #f7f7ff; 
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+form button[type="submit"]:hover {
+    background-color: #00ff8b; 
+    transform: translateY(-2px);
+}
+
+button[type="submit"][name="delete_slot"],
+button[type="submit"][name="cancel_appointment"] { 
+    background-color: #e74c3c; 
+    color: #f7f7ff;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+button[type="submit"][name="delete_slot"]:hover,
+button[type="submit"][name="cancel_appointment"]:hover {
+    background-color: #c0392b; 
+}
+
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+ul{
+    width: 100%;
+    height: fit-content;
+    background-color: #00001c;
+}
+li{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #00ff8b;
+}
+
+ul li {
+    border: 1px solid #eee;
+    padding: 1rem;
+    margin: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+ul li hr {
+    border: 0;
+    border-top: 1px solid #eee;
+    margin: 1rem 0;
+}
+
+
+p { 
+    background-color: #e6ffe6;
+    color: #00001c ; 
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 1rem;
+    text-align: center;
+    border: 1px solid #2ecc71;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+

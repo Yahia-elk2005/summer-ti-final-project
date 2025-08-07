@@ -1,0 +1,28 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h2>Edit Medical History</h2>
+
+{% if messages %}
+  {% for message in messages %}
+    <p style="color: green;">{{ message }}</p>
+  {% endfor %}
+{% endif %}
+
+<form method="post">
+    {% csrf_token %}
+
+    <label>Name:</label><br>
+    <input type="text" name="name" value="{{ request.user.username }}"><br><br>
+
+    <label>Age:</label><br>
+    <input type="number" name="age" value="{{ patient.age }}"><br><br>
+
+    <label>Gender:</label><br>
+    <input type="text" name="gender" value="{{ patient.gender }}"><br><br>
+
+    <label>Medical History:</label><br>
+    <textarea name="medical_history">{{ patient.medical_history }}</textarea><br><br>
+
+    <button type="submit">Save</button>
+</form>
+{% endblock %}

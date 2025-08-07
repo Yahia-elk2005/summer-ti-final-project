@@ -1,0 +1,30 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h2>My Appointments</h2>
+
+{% if messages %}
+  {% for message in messages %}
+    <p style="color: green;">{{ message }}</p>
+  {% endfor %}
+{% endif %}
+
+{% if appointments %}
+    <ul>
+    {% for appointment in appointments %}
+        <li>
+            With Dr. {{ appointment.doctor.user.username }}<br>
+            On {{ appointment.date }} at {{ appointment.time }}<br>
+            Reason: {{ appointment.reason }}
+            <form method="post" style="margin-top: 5px;">
+                {% csrf_token %}
+                <input type="hidden" name="appointment_id" value="{{ appointment.id }}">
+                <button type="submit" onclick="return confirm('Are you sure you want to cancel this appointment?')">Cancel</button>
+            </form>
+        </li>
+        <hr>
+    {% endfor %}
+    </ul>
+{% else %}
+    <p>No appointments booked yet.</p>
+{% endif %}
+{% endblock %}

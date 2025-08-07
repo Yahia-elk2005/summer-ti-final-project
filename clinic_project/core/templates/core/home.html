@@ -1,0 +1,30 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block content %}
+
+<h1 style="text-align: center; color: #00001c;">Welcome to Yaya Clinic</h1>
+
+<p style="max-width: 800px; margin: auto; text-align: center; font-size: 1.1rem; padding: 1rem; color: #00001c;">
+    At Yaya Clinic, we are dedicated to providing exceptional healthcare services with a compassionate touch.
+    Our team of experienced and highly qualified doctors is committed to your well-being, offering personalized
+    care tailored to your needs. We believe in fostering a healthy community by delivering comprehensive
+    medical solutions in a comfortable and welcoming environment.
+</p>
+
+
+
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin: 2rem auto;">
+    <img src="{% static 'core/images/11547984.jpg' %}" alt="non" style="width:700px; height: 400px;">
+    <img src="{% static 'core/images/benyamin-bohlouli-e7MJLM5VGjY-unsplash.jpg' %}" alt="non" style="width:700px; height: 400px; ">
+    <img src="{% static 'core/images/5330866.jpg' %}" alt="non" style="width:700px; height: 400px;">
+</div>
+
+<h2 style="text-align: center; color: #6765ec;">About Our Clinic</h2>
+<p style="max-width: 800px; margin: auto; text-align: center; font-size: 1.1rem; padding: 1rem; color: #00001c;">
+    Yaya Clinic is equipped with state-of-the-art facilities to ensure accurate diagnoses and effective treatments.
+    We offer a wide range of services including general consultations, specialized treatments, preventive care,
+    and minor surgical procedures. Our friendly staff and comfortable waiting areas are designed to make your
+    visit as pleasant as possible. Your health is our priority.
+</p>
+
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'core/base.html' %}
+{% block content %}
+
+<h2>Doctor Dashboard</h2>
+
+<p>Welcome, Dr. {{ request.user.username }}</p>
+
+<ul>
+    <li><a href="{% url 'doctor_appointments' %}">View Schedule</a></li>
+    <li><a href="{% url 'edit_doctor_profile' %}">Edit Profile</a></li>
+    <li><a href="{% url 'manage_schedule' %}">Manage Schedule</a></li>    
+</ul>
+
+{% endblock %}

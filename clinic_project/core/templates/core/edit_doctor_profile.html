@@ -1,0 +1,27 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h2>Edit Doctor Profile</h2>
+
+<form method="post">
+    {% csrf_token %}
+    <label>Specialization:</label><br>
+    <input type="text" name="specialization" value="{{ doctor.specialization }}"><br><br>
+
+    <label>Clinic:</label><br>
+    <input type="text" name="clinic" value="{{ doctor.clinic }}"><br><br>
+
+    <label>License Number:</label><br>
+    <input type="text" name="license_no" value="{{ doctor.license_no }}"><br><br>
+
+    <label>Schedule Info (text):</label><br>
+    <textarea name="schedule">{{ doctor.schedule }}</textarea><br><br>
+
+    <button type="submit">Save</button>
+</form>
+
+{% if messages %}
+  {% for message in messages %}
+    <p style="color: green;">{{ message }}</p>
+  {% endfor %}
+{% endif %}
+{% endblock %}
